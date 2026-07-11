@@ -1,0 +1,42 @@
+# DeepSeek API配置示例
+# 请复制此文件为 application-local.yml 并配置你的真实API密钥
+
+spring:
+  application:
+    name: springboot-deepseek
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.qll.deepseek: DEBUG
+
+# DeepSeek API配置（集中管理）
+deepseek:
+  api:
+    # API密钥 - 必需配置
+    # 获取方式：访问 https://platform.deepseek.com/ 注册账号
+    # 推荐通过环境变量设置：DEEPSEEK_API_KEY
+    api-key: your-deepseek-api-key-here
+    # API基础URL
+    base-url: https://api.deepseek.com
+    # 连接超时时间（秒）
+    connect-timeout: 30
+    # 读取超时时间（秒）
+    read-timeout: 60
+    # 写入超时时间（秒）
+    write-timeout: 30
+  chat:
+    # 可选模型：deepseek-chat（通用）, deepseek-coder（代码）
+    model: deepseek-chat
+    # 温度参数：0.0-2.0，值越高输出越随机
+    temperature: 0.7
+    # 最大token数（可选）
+    # max-tokens: 2000
+    # 对话上下文轮数
+    context-rounds: 5
